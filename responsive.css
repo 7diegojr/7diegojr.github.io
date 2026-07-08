@@ -1,0 +1,701 @@
+/* ============================================================
+   RESPONSIVE.CSS
+   Ajustes de responsividade do portfólio (Desktop First).
+   O arquivo styles.css continua sendo a referência do layout
+   Desktop; aqui ficam apenas as Media Queries e adaptações
+   para telas menores.
+   ============================================================ */
+
+/* Salvaguarda global obrigatória: nenhuma resolução pode gerar
+   rolagem horizontal. Não altera cor, fonte, layout ou efeito
+   de nenhuma seção. */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* ============ CABEÇALHO / MENU ============
+   Referências: iPad Air (820px), Galaxy S24 (360px),
+   iPhone 15 Pro (393px), iPhone SE (375px).
+   O hambúrguer agora é exclusivo dos celulares (abaixo de 600px). No
+   Tablet (iPad Air em retrato e paisagem) o menu continua horizontal,
+   igual ao Laptop/Desktop — só com gap e padding um pouco menores para
+   garantir que os 5 itens caibam em uma única linha.
+
+   Nos celulares o menu vira um painel lateral (abre pela esquerda, onde
+   fica o ícone de hambúrguer/"X"), só com a listagem das páginas. Não
+   sobrescrevo .menu-link nem seu :hover aqui — assim o hover continua
+   exatamente igual ao Tablet/Laptop/Desktop (mesmo fundo azul, mesma
+   borda arredondada, mesmo padding), só reposicionados em coluna. */
+@media (max-width: 600px) {
+
+    .cabecalho {
+        height: 70px;
+        padding: 14px 0px;
+    }
+
+    .menu-toggle {
+        display: block;
+        left: 40px;
+        right: auto;
+        font-size: 22px;
+    }
+
+    .menu ul {
+        display: flex;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: min(280px, 78vw);
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 30px;
+        background-color: rgba(0, 0, 0, 0.97);
+        backdrop-filter: blur(8px);
+        /* a borda que antes ficava embaixo do menu (dropdown horizontal)
+           agora fica do lado direito do painel lateral */
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.4);
+        max-height: none;
+        overflow-y: auto;
+        /* painel escondido fora da tela; desliza suavemente ao abrir */
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .menu.aberto ul {
+        transform: translateX(0);
+    }
+}
+
+/* Tablet: menu horizontal nativo (não vira hambúrguer), apenas com
+   espaçamento reduzido para os 5 itens caberem em uma linha só */
+@media (min-width: 601px) and (max-width: 1200px) {
+    .menu ul {
+        gap: 24px;
+    }
+
+    .menu-link {
+        padding: 10px 16px;
+    }
+
+    .menu-link:hover {
+        /* mesmo padding do estado normal nesta faixa, para o hover não
+           deslocar os itens ao lado */
+        padding: 10px 16px;
+    }
+}
+
+/* ============ TELA INICIAL (HERO) + SOBRE MIM ============
+   Breakpoint único reaproveitado para as duas seções.
+   Hero: título "Diego Junior" sempre na mesma linha, elementos
+   escaláveis proporcionalmente via clamp()/vw.
+   Sobre Mim: colunas Esquerda/Direita empilham verticalmente
+   preservando a ordem e a proporção da foto.
+   Cobre desde o iPad Air (820px) até os menores celulares de
+   referência (360px). */
+@media (max-width: 1024px) {
+
+    .inicio {
+        padding: 0 24px;
+        /* Escalas-base derivadas do Desktop: título 110px / linha 720px.
+           Título, subtítulo, linha e ícones passam a escalar a partir
+           destes dois valores, preservando exatamente as proporções
+           do Desktop em qualquer largura de tela. Piso do título subido
+           de 28px para 42px para continuar legível nos celulares
+           menores (a curva em vw continua igual, então não há salto
+           ao cruzar para o Tablet). */
+        --titulo-escala: clamp(42px, 9vw, 110px);
+        --linha-escala: clamp(160px, 65vw, 720px);
+    }
+
+    .inicio-titulo {
+        /* fonte flui com a viewport, sem nunca precisar quebrar linha */
+        font-size: var(--titulo-escala);
+        white-space: nowrap;
+        /* -20px no Desktop equivale a -0.182em (20/110); manter essa
+           mesma proporção preserva a distância do Desktop em qualquer
+           tamanho de fonte */
+        margin-bottom: calc(var(--titulo-escala) * -0.182);
+    }
+
+    .titulo-nome {
+        /* padding em em: acompanha o font-size acima automaticamente */
+        padding: 0 0.11em 0.04em 0.04em;
+    }
+
+    .inicio-subtitulo {
+        /* 25px no Desktop equivale a 22,73% do título (25/110); manter
+           essa razão preserva a proporção do Desktop. max() garante um
+           piso de 14px para o subtítulo nunca ficar minúsculo quando o
+           título encolhe bastante nos celulares. */
+        font-size: max(calc(var(--titulo-escala) * 0.2273), 14px);
+        letter-spacing: 0.2em;
+    }
+
+    .inicio-linha {
+        width: var(--linha-escala);
+        /* 25px no Desktop equivale a 22,7% do título (25/110); reduz
+           proporcionalmente a distância título/subtítulo → linha →
+           ícones conforme o título encolhe, com um piso de 14px */
+        margin: clamp(14px, calc(var(--titulo-escala) * 0.227), 25px) 0;
+    }
+
+    .inicio-redes-sociais {
+        flex-wrap: wrap;
+        justify-content: center;
+        /* 32px no Desktop equivale a 4,44% da linha (32/720) */
+        gap: clamp(8px, calc(var(--linha-escala) * 0.0444), 32px);
+    }
+
+    .inicio-redes-sociais a {
+        /* 65px no Desktop equivale a 9,03% da linha (65/720); assim a
+           fileira de ícones se mantém sempre menor que a linha, na
+           mesma proporção do Desktop */
+        width: clamp(32px, calc(var(--linha-escala) * 0.0903), 65px);
+        height: clamp(32px, calc(var(--linha-escala) * 0.0903), 65px);
+    }
+
+    .inicio-redes-sociais i {
+        /* 25px no Desktop equivale a 3,47% da linha (25/720) */
+        font-size: clamp(14px, calc(var(--linha-escala) * 0.0347), 25px);
+    }
+
+    /* No Desktop, cada ícone tem pequenos ajustes de posição (e o
+       GitHub/WhatsApp ainda um font-size maior) só para compensar o
+       desenho de cada glifo e centralizar opticamente dentro do
+       círculo de 65px. Em círculos menores (Tablet e Celular) esses
+       mesmos valores fixos empurram os ícones para fora do centro —
+       por isso são zerados aqui, voltando a ficar perfeitamente
+       centralizados (o container já é flex + center).
+
+       QUER AJUSTAR A POSIÇÃO DE UM ÍCONE ESPECÍFICO NO TABLET/CELULAR?
+       Adicione margin-left/margin-top (desloca e também "empurra" o
+       ícone, pode afetar levemente o centro) OU transform: translate
+       (Xpx, Ypx) (só desloca visualmente, não mexe no layout) na
+       classe dele abaixo — .rede-linkedin, .rede-github,
+       .rede-whatsapp, .rede-email ou .rede-curriculo. Valores
+       negativos em X vão para a esquerda/cima. */
+    .inicio-redes-sociais .rede-linkedin,
+    .inicio-redes-sociais .rede-github,
+    .inicio-redes-sociais .rede-whatsapp,
+    .inicio-redes-sociais .rede-email,
+    .inicio-redes-sociais .rede-curriculo {
+        margin: 0;
+        transform: none;
+    }
+
+    /* Mantém a MESMA proporção do Desktop (27/25 e 28/25) para
+       GitHub e WhatsApp continuarem visivelmente do mesmo tamanho que
+       os outros ícones, só que aplicada sobre o tamanho já reduzido */
+    .inicio-redes-sociais .rede-github {
+        font-size: calc(clamp(14px, calc(var(--linha-escala) * 0.0347), 25px) * 1.08);
+    }
+
+    .inicio-redes-sociais .rede-whatsapp {
+        font-size: calc(clamp(14px, calc(var(--linha-escala) * 0.0347), 25px) * 1.12);
+    }
+
+    /* Celulares: posição individual de cada ícone */
+    @media (max-width: 600px) {
+        .inicio-redes-sociais .rede-linkedin {
+            transform: translateY(1px);
+        }
+
+        .inicio-redes-sociais .rede-github {
+            transform: translate(0px, 1px);
+        }
+
+        .inicio-redes-sociais .rede-whatsapp {
+            transform: translate(0px, 1px);
+        }
+
+        .inicio-redes-sociais .rede-email {
+            transform: translate(0px, 1px);
+        }
+
+        .inicio-subtitulo {
+            font-size: calc(max(calc(var(--titulo-escala) * 0.2273), 14px) * 0.9);
+        }
+    }
+
+    /* Tablet: posição individual de cada ícone */
+    @media (min-width: 601px) and (max-width: 1024px) {
+        .inicio-redes-sociais .rede-email {
+            transform: translate(1px, 2px);
+        }
+    }
+
+    /* ============ SOBRE MIM ============
+       Duas colunas (Esquerda / Direita) empilham verticalmente
+       quando falta espaço, mantendo a ordem original: Esquerda
+       primeiro, Direita depois. A foto diminui proporcionalmente. */
+    .sobre-mim {
+        padding: 60px 24px;
+    }
+
+    .sobre-conteudo {
+        flex-direction: column;
+        /* cross-axis passa a ser horizontal; stretch garante que a
+           coluna Direita use toda a largura disponível ao empilhar */
+        align-items: stretch;
+        gap: 36px;
+    }
+
+    .sobre-esquerda {
+        /* remove a base fixa de 200px (que em coluna viraria altura)
+           e passa a ocupar a largura toda, mantendo o mesmo alinhamento
+           à esquerda de label, título e foto */
+        flex: 0 0 auto;
+        width: 100%;
+        /* Escala-base da foto (300px no Desktop). Do breakpoint até
+           ~667px de largura o valor já bate no teto de 300px (mesmo
+           tamanho do Desktop); abaixo disso encolhe proporcionalmente,
+           sem nunca ficar pequena demais. */
+        --foto-escala: clamp(160px, 45vw, 300px);
+    }
+
+    .sobre-titulo {
+        font-size: clamp(32px, 8vw, 60px);
+    }
+
+    .sobre-foto-shell {
+        /* diminui proporcionalmente; no breakpoint (1024px) o valor
+           coincide com os 300px do Desktop, sem salto visual */
+        width: var(--foto-escala);
+        /* 50px no Desktop equivale a 16,7% da foto (50/300); manter essa
+           razão evita que a distância até o título fique grande demais
+           quando a foto encolhe */
+        margin-top: calc(var(--foto-escala) * 0.167);
+    }
+}
+
+/* Celulares: foto (e o círculo em volta) um pouco maior que a escala
+   padrão do Tablet, mantendo o mesmo teto de 300px do Desktop para não
+   haver salto ao cruzar de volta para o Tablet */
+@media (max-width: 600px) {
+    .sobre-esquerda {
+        --foto-escala: clamp(180px, 52vw, 300px);
+    }
+
+    /* Distância entre a foto e o título, e entre a foto e o texto,
+       um pouco menor nos celulares */
+    .sobre-foto-shell {
+        margin-top: calc(var(--foto-escala) * 0.1);
+    }
+
+    .sobre-conteudo {
+        gap: 28px;
+    }
+}
+
+/* ============ HARD SKILLS ============
+   Referências: Desktop (1920px), Laptop (1366px), iPad Air (820/1180px),
+   iPhone 15 Pro (393px), Galaxy S24 (360px), iPhone SE (375px).
+   Todas as regras abaixo são isoladas com o prefixo ".hard-skills" para
+   não afetar .secao-titulo-linha, .skills-label ou grids usados por
+   outras seções (Projetos, Formação, Contatos).
+
+   Comportamento combinado (cards principais x cards de tecnologia):
+   - Desktop e Laptop: .skills-caixa em 2 colunas (2 linhas de cards
+     principais, 2 por linha) — layout nativo do Desktop, sem alteração;
+     .skills-lista continua com 4 colunas (todas as tecnologias em uma
+     única linha dentro do card).
+   - Tablet: .skills-caixa vira 1 coluna (4 linhas, 1 card principal por
+     linha); .skills-lista continua com 4 colunas (uma única linha),
+     já que o card agora ocupa a largura toda.
+   - Celulares: .skills-caixa continua em 1 coluna; .skills-lista passa
+     para 2 colunas (2 linhas de 2 tecnologias cada). */
+
+/* 1) Abaixo de 1500px (cobre o Laptop 1366px) o título centralizado
+   (absolute, herdado de .secao-titulo-linha) esbarra no label. Ele passa
+   a ocupar a linha de baixo, alinhado à esquerda (não mais centralizado).
+   No Desktop, Laptop e Tablet a frase nunca quebra em duas linhas
+   (nowrap é mantido, herdado do Desktop); o padding da seção e dos
+   cards diminui proporcionalmente a partir daqui. */
+@media (max-width: 1500px) {
+    .hard-skills {
+        padding: clamp(40px, 10vw, 190px);
+    }
+
+    .hard-skills .skills-label {
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+
+    .hard-skills .secao-titulo-linha {
+        position: static;
+        transform: none;
+        flex-basis: 100%;
+        text-align: center;
+        /* 45px é o tamanho do Desktop; só reduz a partir de telas bem
+           estreitas (~750px), sem nunca precisar quebrar a frase em
+           duas linhas no Laptop ou no Tablet */
+        font-size: clamp(32px, 6vw, 45px);
+    }
+
+    /* Cards principais diminuem proporcionalmente junto com o padding */
+    .hard-skills .skills-coluna {
+        padding: clamp(20px, 4vw, 40px) clamp(14px, 3vw, 25px);
+    }
+}
+
+/* 2) Abaixo de 1200px (Tablet, iPad Air em retrato e paisagem) os dois
+   cards principais por linha ficam apertados; passam a quebrar em 1
+   por linha (4 linhas no total). Os quadrados de tecnologia continuam
+   todos em uma única linha (repeat(4,1fr) nativo), já que o card agora
+   ocupa a largura inteira da seção. */
+@media (max-width: 1200px) {
+    .hard-skills .skills-caixa {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 3) Abaixo de 600px (celulares) não sobra espaço para os 4 quadrados
+   de tecnologia em uma única linha; passam a quebrar em 2 linhas de 2.
+   Nessa faixa a frase do título também pode quebrar em duas linhas,
+   já que reduzir mais a fonte a deixaria ilegível. */
+@media (max-width: 600px) {
+    .hard-skills .skills-lista {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* Cardzinhos de tecnologia um pouco menores nos celulares */
+    .hard-skills .skills-lista li i {
+        font-size: 22px;
+    }
+
+    .hard-skills .skills-lista li span {
+        font-size: 11px;
+    }
+
+    .hard-skills .secao-titulo-linha {
+        white-space: normal;
+        font-size: clamp(28px, 8vw, 38px);
+    }
+
+    /* Menos distância entre o título e os cards nos celulares */
+    .hard-skills .skills-label {
+        margin-bottom: 28px;
+    }
+}
+
+/* Tablet: distância entre o título e os cards um pouco menor que no
+   Desktop/Laptop (75px nativo), mas sem o corte forte dos celulares */
+@media (min-width: 601px) and (max-width: 1200px) {
+    .hard-skills .skills-label {
+        margin-bottom: 50px;
+    }
+}
+
+/* ============ PROJETOS ============
+   Referências: Laptop (1366px), iPad Air (820/1180px), iPhone 15 Pro
+   (393px), Galaxy S24 (360px), iPhone SE (375px).
+   Mesma lógica de título e label da seção Hard Skills, isolada com o
+   prefixo ".projetos" para não afetar as demais seções. */
+
+/* 1) Abaixo de 1500px (cobre o Laptop 1366px) o título centralizado
+   (absolute, herdado de .secao-titulo-linha) esbarra no label; passa
+   para a linha de baixo, alinhado à esquerda (não mais centralizado).
+   No Desktop, Laptop e Tablet a frase não quebra (nowrap herdado do
+   Desktop); o padding da seção diminui proporcionalmente a partir
+   daqui. */
+@media (max-width: 1500px) {
+    .projetos {
+        padding: clamp(60px, 20vw, 190px) clamp(24px, 8vw, 100px);
+    }
+
+    .projetos .projeto-label {
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+
+    .projetos .secao-titulo-linha {
+        position: static;
+        transform: none;
+        flex-basis: 100%;
+        text-align: center;
+        font-size: clamp(32px, 6vw, 45px);
+    }
+}
+
+/* 2) Abaixo de 1200px (Tablet e celulares) falta espaço para imagem e
+   informações lado a lado; o card passa a empilhar: imagem na primeira
+   linha, informações abaixo. O padding interno do card diminui
+   proporcionalmente junto, e ícones/botões podem quebrar linha para
+   nunca transbordar em telas bem estreitas. */
+@media (max-width: 1200px) {
+    .projetos .projeto-card {
+        grid-template-columns: 1fr;
+    }
+
+    /* Sem o grid de 2 colunas, .projeto-imagem perde a altura herdada
+       da linha; aspect-ratio garante uma altura definida para que
+       img (height:100%; object-fit:cover) continue recortando certo */
+    .projetos .projeto-imagem {
+        aspect-ratio: 16 / 10;
+        padding: clamp(16px, 4vw, 34px);
+    }
+
+    .projetos .projeto-info {
+        padding: clamp(24px, 5vw, 50px) clamp(16px, 4vw, 40px);
+    }
+
+    .projetos .projeto-tecnologias {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .projetos .projeto-buttons {
+        flex-wrap: wrap;
+    }
+}
+
+/* 3) Abaixo de 600px (celulares) a frase do título pode quebrar em duas
+   linhas, já que reduzir mais a fonte a deixaria ilegível. */
+@media (max-width: 600px) {
+    .projetos .secao-titulo-linha {
+        white-space: normal;
+        font-size: clamp(28px, 8vw, 38px);
+    }
+
+    /* Menos distância entre o título e os cards nos celulares */
+    .projetos .projeto-label {
+        margin-bottom: 28px;
+    }
+
+    /* Título de cada projeto (dentro do card) um pouco menor nos celulares */
+    .projetos .projeto-info h2 {
+        font-size: 30px;
+    }
+
+    /* Botões empilhados (repositório em cima, na Web embaixo) em vez de
+       lado a lado, evitando que o texto quebre em várias linhas */
+    .projetos .projeto-buttons {
+        flex-direction: column;
+    }
+
+    /* Nos celulares os botões ficam um embaixo do outro (Repositório em
+       cima, Ver na Web embaixo) em vez de espremidos lado a lado */
+    .projetos .projeto-buttons {
+        flex-direction: column;
+    }
+
+    .projetos .projeto-buttons a {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* Tablet: distância entre o título e os cards um pouco menor que no
+   Desktop/Laptop (75px nativo), mas sem o corte forte dos celulares */
+@media (min-width: 601px) and (max-width: 1200px) {
+    .projetos .projeto-label {
+        margin-bottom: 50px;
+    }
+}
+
+/* ============ FORMAÇÃO ============
+   Referências: Laptop (1366px), iPad Air (820/1180px), iPhone 15 Pro
+   (393px), Galaxy S24 (360px), iPhone SE (375px).
+   Mesma lógica de título e label das seções anteriores, isolada com o
+   prefixo ".formacao". A estrutura alternada da timeline (grid
+   1fr | ponto | 1fr, cards alternando esquerda/direita) é preservada em
+   todas as resoluções; apenas o espaçamento e o próprio card diminuem
+   proporcionalmente. */
+@media (max-width: 1500px) {
+    .formacao {
+        padding: clamp(60px, 20vw, 190px) clamp(24px, 8vw, 100px);
+    }
+
+    .formacao .formacao-label {
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+
+    .formacao .secao-titulo-linha {
+        position: static;
+        transform: none;
+        flex-basis: 100%;
+        text-align: center;
+        font-size: clamp(32px, 6vw, 45px);
+    }
+
+    /* A coluna central (ponto) diminui um pouco em telas mais estreitas,
+       devolvendo espaço extra para os cards de cada lado, sem nunca
+       mudar a estrutura de 3 colunas da timeline */
+    .formacao .formacao-item {
+        grid-template-columns: 1fr clamp(30px, 8vw, 60px) 1fr;
+    }
+
+    /* Cards diminuem proporcionalmente junto com o padding da seção */
+    .formacao .formacao-card {
+        padding: clamp(18px, 4vw, 30px) clamp(20px, 4.5vw, 35px);
+    }
+
+    /* Segurança contra transbordamento em colunas bem estreitas — não
+       altera fonte, cor ou qualquer outro estilo, só evita que uma
+       palavra longa quebre o layout */
+    .formacao .formacao-card h3 {
+        font-size: clamp(16px, 5vw, 20px);
+        overflow-wrap: break-word;
+    }
+
+    .formacao .formacao-descricao {
+        overflow-wrap: break-word;
+    }
+}
+
+/* Abaixo de 600px (celulares) a frase do título pode quebrar em duas
+   linhas, já que reduzir mais a fonte a deixaria ilegível. Nessa mesma
+   faixa a linha do tempo (linha azul central + bolinhas) deixa de fazer
+   sentido visualmente, então some e sobram só os cards, um por linha,
+   ocupando a largura cheia (igual às demais seções) e centralizados.
+   A estrutura interna do card (h3, h5, badges, descrição) não muda. */
+@media (max-width: 600px) {
+    .formacao .secao-titulo-linha {
+        white-space: normal;
+        font-size: clamp(28px, 8vw, 38px);
+    }
+
+    /* Menos distância entre o título e os cards nos celulares */
+    .formacao .formacao-label {
+        margin-bottom: 28px;
+    }
+
+    .formacao .formacao-timeline::before {
+        display: none;
+    }
+
+    .formacao .formacao-item {
+        grid-template-columns: 1fr;
+    }
+
+    .formacao .formacao-ponto,
+    .formacao .formacao-espaco {
+        display: none;
+    }
+
+    .formacao .formacao-esquerda .formacao-card,
+    .formacao .formacao-direita .formacao-card {
+        justify-self: stretch;
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+/* Tablet: distância entre o título e os cards um pouco menor que no
+   Desktop/Laptop (75px nativo), mas sem o corte forte dos celulares */
+@media (min-width: 601px) and (max-width: 1200px) {
+    .formacao .formacao-label {
+        margin-bottom: 50px;
+    }
+}
+
+/* ============ CONTATOS ============
+   Referências: Laptop (1366px), iPad Air (820/1180px), iPhone 15 Pro
+   (393px), Galaxy S24 (360px), iPhone SE (375px).
+   Mesma lógica de título e label das seções anteriores, isolada com o
+   prefixo ".contatos". Desktop, Laptop e Tablet mantêm 2 cards por
+   linha (2 linhas); só nos celulares vira 1 card por linha (4 linhas). */
+@media (max-width: 1500px) {
+    .contatos {
+        padding: clamp(60px, 20vw, 190px) clamp(24px, 8vw, 100px);
+    }
+
+    .contatos .contatos-label {
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+
+    .contatos .secao-titulo-linha {
+        position: static;
+        transform: none;
+        flex-basis: 100%;
+        text-align: center;
+        font-size: clamp(32px, 6vw, 45px);
+    }
+
+    /* Cards diminuem proporcionalmente junto com o padding da seção,
+       mas mantêm sempre a mesma largura (colunas iguais do grid) e a
+       mesma altura entre si — mesmo que o endereço quebre em duas
+       linhas em telas mais estreitas, min-height garante o alinhamento */
+    .contatos .contato-card {
+        padding: clamp(18px, 4vw, 28px) clamp(20px, 4.5vw, 32px);
+        min-height: 120px;
+    }
+}
+
+/* Abaixo de 600px (celulares) os 2 cards por linha ficam apertados;
+   passam a 1 por linha (4 linhas no total). A frase do título também
+   pode quebrar em duas linhas, já que reduzir mais a fonte a deixaria
+   ilegível. */
+@media (max-width: 600px) {
+    .contatos .secao-titulo-linha {
+        white-space: normal;
+        font-size: clamp(28px, 8vw, 38px);
+    }
+
+    /* Menos distância entre o título e os cards nos celulares */
+    .contatos .contatos-label {
+        margin-bottom: 28px;
+    }
+
+    .contatos .contatos-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet: distância entre o título e os cards um pouco menor que no
+   Desktop/Laptop (75px nativo), mas sem o corte forte dos celulares */
+@media (min-width: 601px) and (max-width: 1200px) {
+    .contatos .contatos-label {
+        margin-bottom: 50px;
+    }
+}
+
+/* Quebras de linha pontuais, só nas faixas pedidas. Os <br> ficam
+   escondidos por padrão (Desktop, Laptop e demais faixas não citadas
+   continuam com a frase original, sem quebra); cada um só é ativado na
+   resolução certa. Não há mudança de texto, só o ponto de quebra. */
+.contatos .quebra-frase-mobile,
+.contatos .quebra-endereco-tablet,
+.contatos .quebra-vamos-mobile {
+    display: none;
+}
+
+/* Celulares: "Disponível para" na 1ª linha, "estágio e freelance." na 2ª */
+@media (max-width: 600px) {
+    .contatos .quebra-frase-mobile {
+        display: inline;
+    }
+
+    /* Celulares: "Vamos" na 1ª linha, "trabalhar juntos?" na 2ª */
+    .contatos .quebra-vamos-mobile {
+        display: inline;
+    }
+}
+
+/* Tablet e Celulares: "Barra Bonita," na 1ª linha,
+   "São Paulo - Brasil" na 2ª */
+@media (max-width: 1200px) {
+    .contatos .quebra-endereco-tablet {
+        display: inline;
+    }
+}
+
+/* ============ RODAPÉ ============
+   Frase única e curta, centralizada. Enquanto couber, o layout do
+   Desktop (padding 24px 0, texto 14px) permanece idêntico; o texto só
+   diminui um pouco quando a largura realmente aperta, evitando corte
+   ou quebra de linha estranha, sem mudar padding, cor ou alinhamento. */
+@media (max-width: 600px) {
+    .rodape p {
+        font-size: clamp(11px, 3.2vw, 14px);
+    }
+}
