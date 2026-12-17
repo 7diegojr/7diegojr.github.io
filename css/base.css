@@ -1,0 +1,78 @@
+/* VARIÁVEIS */
+:root {
+    --cor-header: #0A0F1E;   /* fundo do header */
+    --cor-texto: #F4F4F4;    /* texto principal e ícone ativo/hover */
+    --cor-icone: #8C898F;    /* ícones inativos do header */
+    --cor-fundo: #04060C;    /* fundo da página */
+    --cor-azul: #10368D;     /* azul de destaque (ícones dos botões e demais seções) */
+    --cor-azul-vivo: #2F6BFF; /* azul vivo (marcadores, botão Ver na Web e tag Concluído) */
+    --cor-nome: #77747A;     /* nome no título da home */
+    --largura-site: 1400px;  /* largura máxima do header e do conteúdo das seções */
+    --espaco-secao-topo: 150px; /* espaço acima do título de cada seção */
+    --espaco-secao-base: 20px;  /* espaço abaixo do conteúdo de cada seção (somado ao topo da seguinte) */
+}
+
+@media (max-width: 960px) {
+    :root {
+        --espaco-secao-topo: 90px;
+        --espaco-secao-base: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --espaco-secao-topo: 80px;
+        --espaco-secao-base: 8px;
+    }
+}
+
+/* RESET */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BASE */
+html {
+    font-family: "Raleway", sans-serif;
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    background: var(--cor-fundo);
+}
+
+/* CURSOR */
+*,
+*::before,
+*::after {
+    cursor: url("../assets/icons/cursor.svg") 4 3, default;
+}
+
+a,
+a *,
+button,
+button *,
+label[for] {
+    cursor: pointer;
+}
+
+/* SELEÇÃO */
+::selection {
+    background: var(--cor-azul);
+    color: var(--cor-texto);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}

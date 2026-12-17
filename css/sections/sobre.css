@@ -1,0 +1,57 @@
+/* SOBRE MIM */
+.sobre {
+    padding: var(--espaco-secao-topo) 0 var(--espaco-secao-base);
+    background: var(--cor-fundo);
+}
+
+.sobre__conteudo {
+    width: 95%;
+    max-width: var(--largura-site);
+    margin: 0 auto;
+}
+
+/* SOBRE MIM - TEXTO */
+.sobre__texto {
+    max-width: 1120px;
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.sobre__texto p {
+    font-family: "Poppins", sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #A9A6AD;
+    text-align: justify;
+}
+
+.sobre__texto strong {
+    font-weight: 500;
+    color: #f1f1f1;
+}
+
+/* SOBRE MIM - RESPONSIVO */
+@media (max-width: 960px) {
+    .sobre__texto {
+        margin-top: 34px;
+    }
+
+    .sobre__texto p {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sobre__texto {
+        margin-top: 28px;
+        gap: 20px;
+    }
+
+    .sobre__texto p {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+}

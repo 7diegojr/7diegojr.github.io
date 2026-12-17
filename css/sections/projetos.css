@@ -1,0 +1,364 @@
+/* PROJETOS */
+.projetos {
+    padding: var(--espaco-secao-topo) 0 var(--espaco-secao-base);
+    background: var(--cor-fundo);
+}
+
+.projetos__conteudo {
+    width: 95%;
+    max-width: var(--largura-site);
+    margin: 0 auto;
+}
+
+.projetos__lista {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* PROJETOS - CARD */
+.projetos__card {
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-radius: 20px;
+}
+
+/* PROJETOS - MOCKUPS */
+.projetos__mockups {
+    position: relative;
+    padding: 12px 0 12px 12px;
+}
+
+.projetos__pc {
+    width: 84%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.projetos__pc-tela {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 10px solid #1A1B1F;
+    border-bottom-width: 22px;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.projetos__pc-pescoco {
+    width: 14%;
+    height: 34px;
+    background: linear-gradient(180deg, #141519, #1F2025);
+}
+
+.projetos__pc-base {
+    width: 34%;
+    height: 8px;
+    border-radius: 8px 8px 3px 3px;
+    background: #1F2025;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.projetos__celular {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    width: 23%;
+    padding: 7px;
+    border-radius: 26px;
+    background: #1A1B1F;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.projetos__celular-tela {
+    position: relative;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 20px;
+}
+
+.projetos__celular-tela::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 30%;
+    height: 9px;
+    border-radius: 999px;
+    background: #1A1B1F;
+    transform: translateX(-50%);
+}
+
+.projetos__tela--vereda {
+    background-color: #6E0000;
+}
+
+.projetos__tela--resgatos {
+    background-color: #2E4670;
+}
+
+/* PROJETOS - INFORMAÇÕES */
+.projetos__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.projetos__tecnologias {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 34px;
+    line-height: 1;
+}
+
+.projetos__nome {
+    margin-top: 22px;
+    font-family: "Poppins", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cor-texto);
+}
+
+.projetos__descricao {
+    margin-top: 16px;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: #A9A6AD;
+    text-align: justify;
+}
+
+/* PROJETOS - BOTÕES */
+.projetos__botoes {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.projetos__botao {
+    padding: 14px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 12px;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cor-texto);
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.projetos__botao i {
+    font-size: 13px;
+}
+
+.projetos__botao:hover {
+    transform: translateY(-3px);
+}
+
+.projetos__botao--repositorio {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.projetos__botao--repositorio i {
+    font-size: 18px;
+}
+
+.projetos__botao--repositorio:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.projetos__botao--web {
+    border: 1px solid var(--cor-azul-vivo);
+    background: var(--cor-azul-vivo);
+}
+
+.projetos__botao--inativo {
+    border-color: rgba(47, 107, 255, 0.35);
+    background: rgba(47, 107, 255, 0.12);
+    color: #8DB0FF;
+}
+
+.projetos__botao--inativo,
+.projetos__botao--inativo * {
+    cursor: not-allowed;
+}
+
+.projetos__botao--inativo:hover {
+    transform: none;
+}
+
+/* PROJETOS - MODAL DE VÍDEO */
+.modal {
+    width: min(1120px, calc(100% - 32px));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--cor-texto);
+}
+
+.modal::backdrop {
+    background: rgba(2, 3, 6, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+.modal[open] {
+    animation: modal-entrada 0.25s ease;
+}
+
+@keyframes modal-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.modal__caixa {
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-radius: 20px;
+    background: var(--cor-header);
+}
+
+.modal__topo {
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.modal__titulo {
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal__fechar {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--cor-texto);
+    font-size: 18px;
+    transition: background 0.3s ease;
+}
+
+.modal__fechar:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.modal__video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    background: #000000;
+}
+
+/* PROJETOS - RESPONSIVO */
+@media (max-width: 960px) {
+    .projetos__lista {
+        margin-top: 34px;
+    }
+
+    .projetos__card {
+        padding: 24px;
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .projetos__mockups {
+        max-width: 620px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .projetos__nome {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 640px) {
+    .projetos__lista {
+        margin-top: 28px;
+        gap: 20px;
+    }
+
+    .projetos__card {
+        padding: 18px;
+        gap: 24px;
+        border-radius: 16px;
+    }
+
+    .projetos__pc-tela {
+        border-width: 6px;
+        border-bottom-width: 14px;
+        border-radius: 10px;
+    }
+
+    .projetos__pc-pescoco {
+        height: 20px;
+    }
+
+    .projetos__celular {
+        padding: 4px;
+        border-radius: 16px;
+    }
+
+    .projetos__celular-tela {
+        border-radius: 12px;
+    }
+
+    .projetos__celular-tela::before {
+        top: 5px;
+        height: 6px;
+    }
+
+    .projetos__topo {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .projetos__tecnologias {
+        gap: 10px;
+        font-size: 22px;
+    }
+
+    .projetos__nome {
+        margin-top: 16px;
+        font-size: 24px;
+    }
+
+    .projetos__descricao {
+        margin-top: 12px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .projetos__botoes {
+        margin-top: 24px;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}

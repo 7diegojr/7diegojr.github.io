@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <defs>
+        <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1D47A6"/>
+            <stop offset="1" stop-color="#081E55"/>
+        </linearGradient>
+    </defs>
+    <rect width="32" height="32" rx="7" fill="url(#fundo)"/>
+    <path transform="translate(6.31 25) scale(0.02553 -0.02553)" fill="#F4F4F4" d="M703 353Q703 251 657.5 171Q612 91 528.5 45.5Q445 0 335 0H56V705H335Q446 705 529.5 660.5Q613 616 658 536Q703 456 703 353ZM504 353Q504 440 455 487.5Q406 535 320 535H252V173H320Q406 173 455 220Q504 267 504 353Z"/>
+</svg>

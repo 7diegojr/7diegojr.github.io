@@ -1,0 +1,164 @@
+/* HOME */
+.home {
+    position: relative;
+    min-height: 100svh;
+    padding: 140px 24px 90px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 70% 90% at 0% 100%, rgba(74, 124, 219, 0.55) 0%, rgba(74, 124, 219, 0) 70%),
+        linear-gradient(48deg, #3F6FCB 0%, #2551AB 12%, var(--cor-azul) 26%, #0B1E55 42%, #0F1426 58%, var(--cor-fundo) 76%);
+}
+
+/* HOME - CONTEÚDO */
+.home__conteudo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* HOME - NOME */
+.home__nome {
+    font-family: "Raleway", sans-serif;
+    font-size: min(135px, 14vw);
+    font-weight: 300;
+    line-height: 1.04;
+    color: #f1f1f1;
+}
+
+/* HOME - ÁREA */
+.home__area {
+    font-family: "Poppins", sans-serif;
+    font-size: min(95px, 8.4vw);
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+}
+
+/* HOME - BOTÕES */
+.home__botoes {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.home__botao {
+    min-width: 142px;
+    padding: 13px 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--cor-texto);
+    border-radius: 999px;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.home__botao i {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.home__botao:hover {
+    transform: translateY(-3px);
+}
+
+.home__botao--cheio {
+    background: var(--cor-texto);
+    color: var(--cor-fundo);
+}
+
+.home__botao--vazado {
+    background: transparent;
+    color: var(--cor-texto);
+}
+
+/* HOME - DESÇA PARA EXPLORAR */
+.home__rolagem {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 30;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Poppins", sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c4c4c4;
+    transition: opacity 300ms ease, visibility 300ms ease, transform 300ms ease;
+}
+
+.home__rolagem i {
+    position: relative;
+    top: -3px;
+    font-size: 10px;
+    animation: rolagem-seta 1.8s ease-in-out infinite;
+}
+
+body.fora-do-topo .home__rolagem {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 20px);
+}
+
+@keyframes rolagem-seta {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home__rolagem i {
+        animation: none;
+    }
+}
+
+/* HOME - RESPONSIVO */
+@media (max-width: 960px) {
+    .home {
+        padding: 120px 24px 80px;
+    }
+
+    .home__botao {
+        padding: 15px 28px;
+        font-size: 16px;
+    }
+
+    .home__rolagem {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .home {
+        padding: 100px 16px 110px;
+    }
+
+    .home__botoes {
+        width: 100%;
+        max-width: 320px;
+        margin-top: 28px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .home__botao {
+        width: 100%;
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+}

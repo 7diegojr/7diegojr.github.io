@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diego Jr. | Portfólio</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ÍCONES -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/sections/home.css">
+    <link rel="stylesheet" href="css/sections/sobre.css">
+    <link rel="stylesheet" href="css/sections/formacao.css">
+    <link rel="stylesheet" href="css/sections/ferramentas.css">
+    <link rel="stylesheet" href="css/sections/projetos.css">
+    <link rel="stylesheet" href="css/sections/contato.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a class="header__nome" href="#home">diegojunior</a>
+
+        <button class="header__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <nav class="header__nav" id="menu-principal" aria-label="Navegação principal">
+            <a class="header__link com-dica ativo" href="#home" aria-label="Home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="dica" aria-hidden="true">Home</span></a>
+            <a class="header__link com-dica" href="#sobre-mim" aria-label="Sobre mim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span class="dica" aria-hidden="true">Sobre mim</span></a>
+            <a class="header__link com-dica" href="#formacao" aria-label="Formação"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span class="dica" aria-hidden="true">Formação</span></a>
+            <a class="header__link com-dica" href="#ferramentas" aria-label="Ferramentas &amp; Software"><i class="fa-solid fa-code" aria-hidden="true"></i><span class="dica" aria-hidden="true">Ferramentas &amp; Software</span></a>
+            <a class="header__link com-dica" href="#projetos" aria-label="Projetos"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span class="dica" aria-hidden="true">Projetos</span></a>
+            <a class="header__link com-dica" href="#contato" aria-label="Contato"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span class="dica" aria-hidden="true">Contato</span></a>
+        </nav>
+    </header>
+
+    <!-- SEÇÕES -->
+    <main>
+        <!-- HOME -->
+        <section class="home" id="home">
+            <div class="home__conteudo">
+                <h1 class="home__nome">Diego Junior</h1>
+                <p class="home__area">Desenvolvedor Web.</p>
+
+                <div class="home__botoes">
+                    <a class="home__botao home__botao--cheio" href="#sobre-mim">
+                        <span class="home__botao-icone"><i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="home__botao-texto">
+                            <span class="home__botao-titulo">Sobre mim</span>
+                        </span>
+                    </a>
+                    <a class="home__botao home__botao--vazado" href="#contato">
+                        <span class="home__botao-icone"><i class="fa-solid fa-paper-plane"></i></span>
+                        <span class="home__botao-texto">
+                            <span class="home__botao-titulo">Entre em contato comigo!</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <a class="home__rolagem" href="#sobre-mim">
+                <span>Desça para explorar</span>
+                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+        </section>
+        <!-- SOBRE MIM -->
+        <section class="sobre" id="sobre-mim">
+            <div class="sobre__conteudo">
+                <h2 class="titulo-secao">
+                    <span class="titulo-secao__numero">01</span>
+                    Sobre mim
+                </h2>
+
+                <div class="sobre__texto">
+                    <p>Atualmente, sou um <strong>Desenvolvedor Web</strong>, desenvolvendo aplicações <strong>do back-end à interface</strong>. Recentemente, concluí o <strong>Curso Técnico em Desenvolvimento de Sistemas na Etec Comendador João Rays</strong>, onde eu praticava por meio de situações reais, aprofundando meus conhecimentos sobre como um software é desenvolvido e entregue com qualidade.</p>
+                    <p>Atuo como <strong>Desenvolvedor Freelancer</strong>, criando aplicações web completas para clientes, desde o primeiro alinhamento até a entrega final. Busco compreender as necessidades de cada projeto, planejar soluções adequadas e entregar aplicações funcionais, bem estruturadas e com atenção à experiência do usuário.</p>
+                    <p>Tenho experiência prática com <strong>C#, ASP.NET MVC, HTML, CSS, JavaScript, MySQL, Figma e UX/UI</strong>, além de familiaridade com React Native, metodologias ágeis e boas práticas de desenvolvimento. Procuro <strong>aprimorar meus conhecimentos constantemente</strong>, acompanhando boas práticas e buscando evoluir tanto na parte técnica quanto na compreensão de todo o processo de desenvolvimento.</p>
+                </div>
+            </div>
+        </section>
+        <!-- FORMAÇÃO -->
+        <section class="formacao" id="formacao">
+            <div class="formacao__conteudo">
+                <h2 class="titulo-secao">
+                    <span class="titulo-secao__numero">02</span>
+                    Formação
+                </h2>
+
+                <ol class="formacao__linha">
+                    <li class="formacao__item">
+                        <span class="formacao__marcador" aria-hidden="true"></span>
+                        <span class="formacao__indice" aria-hidden="true">01</span>
+                        <div class="formacao__meta">
+                            <span class="formacao__periodo">2024 — 2026</span>
+                            <span class="status status--concluido">Concluído</span>
+                        </div>
+                        <h3 class="formacao__curso">Ensino Médio integrado com Técnico em Informática para Internet</h3>
+                        <p class="formacao__instituicao">Etec Comendador João Rays</p>
+                    </li>
+                    <li class="formacao__item">
+                        <span class="formacao__marcador" aria-hidden="true"></span>
+                        <span class="formacao__indice" aria-hidden="true">02</span>
+                        <div class="formacao__meta">
+                            <span class="formacao__periodo">2025 — jun 2026</span>
+                            <span class="status status--concluido">Concluído</span>
+                        </div>
+                        <h3 class="formacao__curso">Técnico em Desenvolvimento de Sistemas</h3>
+                        <p class="formacao__instituicao">Etec Comendador João Rays</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+        <!-- FERRAMENTAS -->
+        <section class="ferramentas" id="ferramentas">
+            <div class="ferramentas__conteudo">
+                <h2 class="titulo-secao">
+                    <span class="titulo-secao__numero">03</span>
+                    <span>Ferramentas <span class="ferramentas__titulo-fim">&amp; Software</span></span>
+                </h2>
+
+                <div class="ferramentas__grupos">
+                    <div class="ferramentas__grupo">
+                        <h3 class="ferramentas__subtitulo">Linguagens e Tecnologias</h3>
+                        <ul class="ferramentas__lista">
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-html5-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">HTML</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-css3-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">CSS</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-bootstrap-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">Bootstrap</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-javascript-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">JavaScript</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-react-original colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">React</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-csharp-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">C#</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-dot-net-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">ASP.NET</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-mysql-original colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">MySQL</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="ferramentas__grupo">
+                        <h3 class="ferramentas__subtitulo">Ferramentas</h3>
+                        <ul class="ferramentas__lista">
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-vscode-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">VS Code</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-git-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">Git</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-github-original" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">GitHub</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-microsoftsqlserver-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">SQL Server</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-figma-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">Figma</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <i class="ferramentas__icone devicon-photoshop-plain colored" aria-hidden="true"></i>
+                                <span class="ferramentas__nome">Photoshop</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <img class="ferramentas__icone ferramentas__icone--imagem ferramentas__icone--claro" src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1/icons/openai.svg" alt="" aria-hidden="true" loading="lazy">
+                                <span class="ferramentas__nome">ChatGPT</span>
+                            </li>
+                            <li class="ferramentas__item">
+                                <img class="ferramentas__icone ferramentas__icone--imagem" src="https://cdn.simpleicons.org/claude/D97757" alt="" aria-hidden="true" loading="lazy">
+                                <span class="ferramentas__nome">Claude</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- PROJETOS -->
+        <section class="projetos" id="projetos">
+            <div class="projetos__conteudo">
+                <h2 class="titulo-secao">
+                    <span class="titulo-secao__numero">04</span>
+                    Projetos
+                </h2>
+
+                <div class="projetos__lista">
+                <article class="projetos__card">
+                    <div class="projetos__mockups" aria-hidden="true">
+                        <div class="projetos__pc">
+                            <div class="projetos__pc-tela projetos__tela--vereda"></div>
+                            <span class="projetos__pc-pescoco"></span>
+                            <span class="projetos__pc-base"></span>
+                        </div>
+                        <div class="projetos__celular">
+                            <div class="projetos__celular-tela projetos__tela--vereda"></div>
+                        </div>
+                    </div>
+
+                    <div class="projetos__info">
+                        <div class="projetos__topo">
+                            <ul class="projetos__tecnologias" aria-label="Tecnologias">
+                                <li class="com-dica"><i class="devicon-dot-net-plain colored" aria-hidden="true"></i><span class="dica">.NET</span></li>
+                                <li class="com-dica"><i class="devicon-csharp-plain colored" aria-hidden="true"></i><span class="dica">C#</span></li>
+                                <li class="com-dica"><i class="devicon-html5-plain colored" aria-hidden="true"></i><span class="dica">HTML</span></li>
+                                <li class="com-dica"><i class="devicon-css3-plain colored" aria-hidden="true"></i><span class="dica">CSS</span></li>
+                                <li class="com-dica"><i class="devicon-javascript-plain colored" aria-hidden="true"></i><span class="dica">JavaScript</span></li>
+                                <li class="com-dica"><i class="devicon-mysql-original colored" aria-hidden="true"></i><span class="dica">MySQL</span></li>
+                            </ul>
+                            <span class="status status--concluido">Concluído</span>
+                        </div>
+                        <h3 class="projetos__nome">Vereda Cafeteria</h3>
+                        <p class="projetos__descricao">Aplicação web completa para uma cafeteria com história e identidade própria. O site reúne história, galeria de fotos do ambiente, catálogo de produtos e divulgação de eventos, tudo alinhado à identidade visual e ao lado cultural da marca.</p>
+                        <div class="projetos__botoes">
+                            <a class="projetos__botao projetos__botao--repositorio" href="https://github.com/bgsana/Vereda-Cafeteria" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                Ver repositório
+                            </a>
+                            <button class="projetos__botao projetos__botao--web" type="button" data-video="assets/videos/vereda.mp4" data-titulo="Vereda Cafeteria">
+                                <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                Ver vídeo
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="projetos__card">
+                    <div class="projetos__mockups" aria-hidden="true">
+                        <div class="projetos__pc">
+                            <div class="projetos__pc-tela projetos__tela--resgatos"></div>
+                            <span class="projetos__pc-pescoco"></span>
+                            <span class="projetos__pc-base"></span>
+                        </div>
+                        <div class="projetos__celular">
+                            <div class="projetos__celular-tela projetos__tela--resgatos"></div>
+                        </div>
+                    </div>
+
+                    <div class="projetos__info">
+                        <div class="projetos__topo">
+                            <ul class="projetos__tecnologias" aria-label="Tecnologias">
+                                <li class="com-dica"><i class="devicon-dot-net-plain colored" aria-hidden="true"></i><span class="dica">.NET</span></li>
+                                <li class="com-dica"><i class="devicon-csharp-plain colored" aria-hidden="true"></i><span class="dica">C#</span></li>
+                                <li class="com-dica"><i class="devicon-html5-plain colored" aria-hidden="true"></i><span class="dica">HTML</span></li>
+                                <li class="com-dica"><i class="devicon-css3-plain colored" aria-hidden="true"></i><span class="dica">CSS</span></li>
+                                <li class="com-dica"><i class="devicon-javascript-plain colored" aria-hidden="true"></i><span class="dica">JavaScript</span></li>
+                                <li class="com-dica"><i class="devicon-mysql-original colored" aria-hidden="true"></i><span class="dica">MySQL</span></li>
+                            </ul>
+                            <span class="status status--andamento">Em desenvolvimento</span>
+                        </div>
+                        <h3 class="projetos__nome">Resgatos</h3>
+                        <p class="projetos__descricao">Plataforma web doada a um projeto social de resgate e adoção de animais. Conecta a instituição à comunidade, apresentando o projeto, animais disponíveis para adoção, formas de doação, transparência financeira e contatos em uma interface intuitiva.</p>
+                        <div class="projetos__botoes">
+                            <a class="projetos__botao projetos__botao--repositorio" href="https://github.com/7diegojr/Resgatos" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                Ver repositório
+                            </a>
+                            <span class="projetos__botao projetos__botao--web projetos__botao--inativo" aria-disabled="true">
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                Em breve na Web
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                </div>
+            </div>
+        </section>
+        <!-- CONTATO -->
+        <section class="contato" id="contato">
+            <div class="contato__conteudo">
+                <h2 class="titulo-secao titulo-secao--centro">
+                    Contatos
+                </h2>
+                <p class="contato__subtitulo">Tem um projeto em mente, uma oportunidade ou quer apenas trocar uma ideia? Vou adorar conversar com você.</p>
+
+                <ul class="contato__lista">
+                    <li>
+                        <a class="contato__item contato__email-icone" href="https://mail.google.com/mail/u/0/?fs=1&amp;to=dfsntsjunior@gmail.com&amp;tf=cm" target="_blank" rel="noopener noreferrer">
+                            <i class="contato__icone contato__icone--menor fa-solid fa-envelope" aria-hidden="true"></i>
+                            <span class="contato__nome">E-mail</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contato__item" href="https://www.linkedin.com/in/7diegojunior/" target="_blank" rel="noopener noreferrer">
+                            <i class="contato__icone fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                            <span class="contato__nome">LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contato__item" href="https://github.com/7diegojr" target="_blank" rel="noopener noreferrer">
+                            <i class="contato__icone fa-brands fa-github" aria-hidden="true"></i>
+                            <span class="contato__nome">GitHub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contato__item" href="https://wa.me/5514991941596" target="_blank" rel="noopener noreferrer">
+                            <i class="contato__icone fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <span class="contato__nome">WhatsApp</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contato__item" href="assets/docs/Curriculo-Diego-Junior.pdf" download="Curriculo-Diego-Junior.pdf">
+                            <i class="contato__icone contato__icone--menor fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                            <span class="contato__nome">Baixar currículo</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE VÍDEO -->
+    <dialog class="modal" aria-labelledby="modal-titulo">
+        <div class="modal__caixa">
+            <div class="modal__topo">
+                <h3 class="modal__titulo" id="modal-titulo"></h3>
+                <button class="modal__fechar" type="button" aria-label="Fechar vídeo">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <video class="modal__video" controls playsinline preload="none"></video>
+        </div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__conteudo">
+            <p class="footer__nome">© 2026 Diego Junior</p>
+            <p class="footer__direitos">Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
